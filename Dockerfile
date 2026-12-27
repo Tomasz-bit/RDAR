@@ -1,4 +1,4 @@
-﻿FROM rust:1.83-slim AS builder
+﻿FROM rust:slim AS builder
 WORKDIR /app
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src
@@ -13,3 +13,4 @@ COPY --from=builder /app/static /app/static
 ENV PORT=3000
 EXPOSE 3000
 CMD ["/app/radar-chat"]
+
