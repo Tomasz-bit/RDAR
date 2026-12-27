@@ -1216,6 +1216,21 @@
   to { opacity: 0; transform: translateX(20px); }
 }
 </style>
+<style>
+
+/* === FIX PUNTO VERDE EN AVATAR === */
+.msg-avatar-wrap, .avatar-wrap, .avatar-container {
+  position: relative !important;
+  width: 40px !important;
+  height: 40px !important;
+  flex-shrink: 0 !important;
+}
+.status-dot, .online-dot, .presence-dot {
+  top: 28px !important;
+  bottom: auto !important;
+  right: 0 !important;
+}
+</style>
 </head>
 <body>
   <div id="app-shell" class="pos-left">
