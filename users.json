@@ -1,0 +1,12 @@
+{
+  "prueba": {
+    "username": "Prueba",
+    "email": "tomaszkotwica124@gmail.com",
+    "password_hash": "$argon2id$v=19$m=19456,t=2,p=1$P9HKBGoS28ONsnPqhKPqTg$mi5zkXTIVx3iTZYHh4qCZOOcW7Lfo+5GbP+ML0jqowo"
+  },
+  "truekode": {
+    "username": "Truekode",
+    "email": "kotwicatomaz@gmail.com",
+    "password_hash": "$argon2id$v=19$m=19456,t=2,p=1$JhSS+gzURnRmIQ6KY1usbA$0cVlRVTV3dpnQdqVEakPgeDgJCcQzGDqHwZ59KcbKTE"
+  }
+}

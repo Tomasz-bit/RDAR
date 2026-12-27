@@ -1,0 +1,11 @@
+{
+  "version": "0.1.1",
+  "pub_date": "2026-12-27T14:25:00Z",
+  "notes": "Actualización de RDAR.",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUWGp0aEsyUisxVDJwY0c4aS9Nc0RxeTFDUWhWQzdTQmMrM2EyZlBkY1R1RlB6OFhVb1ZTMDlsdEM0S3JsWjUyNHpiaFMzSkF5N2h0NzAxekptbVVtaTZ6Tk9HdHV2RkFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mzc4MTE4CWZpbGU6UkRBUl8wLjEuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjAKMzhDZ2RqNHN3aGNkbGIrZkJESXVrTWVVc21FSGtkTmtKZG1UcDhYRUpQdGpNdzZKMEtZY0QyQVBXWklaQlhOSE5LczlkbmJmVlZRZjNsY0NDMUQzQkE9PQo=",
+      "url": "https://github.com/Tomasz-bit/RDAR/releases/download/v0.1.1/RDAR_0.1.0_x64-setup.exe"
+    }
+  }
+}
