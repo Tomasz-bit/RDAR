@@ -2701,15 +2701,21 @@
   };
 })();
 </script>
+
 <script>
 (() => {
-  // 1) AUTO-FIX CABECERA: sincroniza el #canal de arriba con el canal activo o "Inicio de #..."
+  // 1) AUTO-FIX CABECERA: solo mira canales reales (#general, #madrid-sur, etc.)
   function syncChannelHeader() {
-    const active = document.querySelector('.channel.active, .channel-item.active, [class*="channel"].active, .selected');
     let name = '';
-    if (active) {
-      name = active.textContent.trim().replace(/^#\s*/, '');
-    } else {
+    const activeCandidates = document.querySelectorAll('.channel.active, .channel-item.active, [class*="channel"].active, .selected');
+    for (const el of activeCandidates) {
+      const txt = el.textContent.trim();
+      if (/^#\s*[a-zA-Z0-9_-]+$/.test(txt)) {
+        name = txt.replace(/^#\s*/, '');
+        break;
+      }
+    }
+    if (!name) {
       const m = document.body.innerText.match(/Inicio de #([a-zA-Z0-9_-]+)/);
       if (m) name = m[1];
     }
@@ -2730,7 +2736,6 @@
   let typingTimer = null;
   let lastTypingEmit = 0;
 
-  // Escucha cuando escribes en el input del chat
   document.addEventListener('input', (e) => {
     if (e.target && e.target.matches('textarea, input[type="text"]')) {
       const now = Date.now();
@@ -2749,7 +2754,6 @@
     }
   });
 
-  // Si existe Socket.IO global (window.socket), engancha los eventos entrantes
   function hookSocket() {
     if (window.socket && !window.socket._rdarHooked) {
       window.socket._rdarHooked = true;
