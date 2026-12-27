@@ -1,40 +1,47 @@
-﻿{
-  "$schema": "https://schema.tauri.app/config/2",
-  "productName": "RDAR",
-  "version": "0.1.0",
-  "identifier": "com.truekode.radar",
-  "build": {
-    "frontendDist": "../static",
-    "devUrl": "http://127.0.0.1:3000"
-  },
-  "app": {
-    "windows": [
-      {
-        "title": "RDAR",
-        "width": 800,
-        "height": 600,
-        "resizable": true,
-        "fullscreen": false
-      }
-    ],
-    "security": {
-      "csp": null
-    }
-  },
-  "bundle": {
-    "active": true,
-    "targets": "all",
-    "icon": [
-      "icons/32x32.png",
-      "icons/128x128.png",
-      "icons/128x128@2x.png",
-      "icons/icon.icns",
-      "icons/icon.ico"
-    ],
-    "android": {
-      "debugApplicationIdSuffix": ".debug"
-    }
-  }
+{
+    "$schema":  "https://schema.tauri.app/config/2",
+    "productName":  "RDAR",
+    "version":  "0.1.0",
+    "identifier":  "com.truekode.radar",
+    "build":  {
+                  "frontendDist":  "../static",
+                  "devUrl":  "http://127.0.0.1:3000"
+              },
+    "app":  {
+                "windows":  [
+                                {
+                                    "title":  "RDAR",
+                                    "width":  800,
+                                    "height":  600,
+                                    "resizable":  true,
+                                    "fullscreen":  false
+                                }
+                            ],
+                "security":  {
+                                 "csp":  null
+                             }
+            },
+    "bundle":  {
+                   "active":  true,
+                   "targets":  "all",
+                   "icon":  [
+                                "icons/32x32.png",
+                                "icons/128x128.png",
+                                "icons/128x128@2x.png",
+                                "icons/icon.icns",
+                                "icons/icon.ico"
+                            ],
+                   "android":  {
+                                   "debugApplicationIdSuffix":  ".debug"
+                               },
+                   "createUpdaterArtifacts":  true
+               },
+    "plugins":  {
+                    "updater":  {
+                                    "pubkey":  "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlFNTkxMEREOUUxQjJGMTQKUldRVUx4dWUzUkJabnFudTZ3UXBybis4R1d6SHBsZ0p6eVJCSG1NZDNrS3ZxL0pJdUczcVVuN2QK",
+                                    "endpoints":  [
+                                                      "https://github.com/Tomasz-bit/RDAR/releases/latest/download/latest.json"
+                                                  ]
+                                }
+                }
 }
-
-
