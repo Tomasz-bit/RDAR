@@ -2774,5 +2774,72 @@
   setInterval(hookSocket, 1000);
 })();
 </script>
+<style id="rdar-lava-style">
+  #rdar-lava-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: #0A0A0B;
+    pointer-events: none;
+  }
+  .rdar-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.42;
+    will-change: transform;
+  }
+  .rdar-blob-1 {
+    width: 42vw;
+    height: 42vw;
+    background: #702A3A;
+    top: -10%;
+    left: -10%;
+    animation: lavaFloat1 18s ease-in-out infinite alternate;
+  }
+  .rdar-blob-2 {
+    width: 38vw;
+    height: 38vw;
+    background: #4A1824;
+    bottom: -15%;
+    right: -5%;
+    animation: lavaFloat2 22s ease-in-out infinite alternate;
+  }
+  .rdar-blob-3 {
+    width: 32vw;
+    height: 32vw;
+    background: #8B2F45;
+    top: 35%;
+    left: 40%;
+    opacity: 0.25;
+    animation: lavaFloat3 26s ease-in-out infinite alternate;
+  }
+  @keyframes lavaFloat1 {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(18vw, 22vh) scale(1.18); }
+    100% { transform: translate(32vw, 8vh) scale(0.95); }
+  }
+  @keyframes lavaFloat2 {
+    0%   { transform: translate(0, 0) scale(1.05); }
+    50%  { transform: translate(-22vw, -18vh) scale(0.9); }
+    100% { transform: translate(-10vw, -30vh) scale(1.15); }
+  }
+  @keyframes lavaFloat3 {
+    0%   { transform: translate(0, 0) scale(0.9); }
+    50%  { transform: translate(-16vw, 18vh) scale(1.25); }
+    100% { transform: translate(14vw, -14vh) scale(1); }
+  }
+</style>
+<script id="rdar-lava-js">
+  (() => {
+    if (!document.getElementById('rdar-lava-bg')) {
+      const bg = document.createElement('div');
+      bg.id = 'rdar-lava-bg';
+      bg.innerHTML = '<div class="rdar-blob rdar-blob-1"></div><div class="rdar-blob rdar-blob-2"></div><div class="rdar-blob rdar-blob-3"></div>';
+      document.body.prepend(bg);
+    }
+  })();
+</script>
 </body>
 </html>
