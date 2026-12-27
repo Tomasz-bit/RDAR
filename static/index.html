@@ -2701,5 +2701,74 @@
   };
 })();
 </script>
+<script>
+(() => {
+  // 1) AUTO-FIX CABECERA: sincroniza el #canal de arriba con el canal activo o "Inicio de #..."
+  function syncChannelHeader() {
+    const active = document.querySelector('.channel.active, .channel-item.active, [class*="channel"].active, .selected');
+    let name = '';
+    if (active) {
+      name = active.textContent.trim().replace(/^#\s*/, '');
+    } else {
+      const m = document.body.innerText.match(/Inicio de #([a-zA-Z0-9_-]+)/);
+      if (m) name = m[1];
+    }
+    if (!name) return;
+
+    const headerCandidates = document.querySelectorAll('header h1, header h2, header span, .chat-header *, #chat-header *');
+    for (const el of headerCandidates) {
+      if (el.children.length === 0 && /^#\s*[a-zA-Z0-9_-]+$/.test(el.textContent.trim())) {
+        if (el.textContent.trim() !== '# ' + name) el.textContent = '# ' + name;
+        break;
+      }
+    }
+  }
+  document.addEventListener('click', () => setTimeout(syncChannelHeader, 80));
+  setTimeout(syncChannelHeader, 400);
+
+  // 2) AUTO-HOOK TYPING & TOASTS
+  let typingTimer = null;
+  let lastTypingEmit = 0;
+
+  // Escucha cuando escribes en el input del chat
+  document.addEventListener('input', (e) => {
+    if (e.target && e.target.matches('textarea, input[type="text"]')) {
+      const now = Date.now();
+      if (now - lastTypingEmit > 1800) {
+        lastTypingEmit = now;
+        if (window.socket && typeof window.socket.emit === 'function') {
+          window.socket.emit('typing', { typing: true });
+        }
+      }
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        if (window.socket && typeof window.socket.emit === 'function') {
+          window.socket.emit('typing', { typing: false });
+        }
+      }, 2500);
+    }
+  });
+
+  // Si existe Socket.IO global (window.socket), engancha los eventos entrantes
+  function hookSocket() {
+    if (window.socket && !window.socket._rdarHooked) {
+      window.socket._rdarHooked = true;
+      window.socket.on('typing', (data) => {
+        if (typeof window.rdarSetTyping === 'function') {
+          window.rdarSetTyping(data?.user || data?.username || 'Alguien', data?.typing !== false);
+        }
+      });
+      window.socket.on('message', (msg) => {
+        if (document.hidden && typeof window.rdarToast === 'function') {
+          const author = msg?.user || msg?.username || msg?.author || 'RDAR';
+          const text = msg?.text || msg?.content || msg?.body || 'Nuevo mensaje';
+          window.rdarToast(author, text, () => window.focus());
+        }
+      });
+    }
+  }
+  setInterval(hookSocket, 1000);
+})();
+</script>
 </body>
 </html>
