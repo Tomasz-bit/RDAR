@@ -100,7 +100,7 @@
 
     .panel {
       background: var(--surface); border: 1px solid var(--border);
-      box-shadow: var(--shadow), var(--highlight); border-radius: 22px; overflow: hidden; background-clip: padding-box;
+      box-shadow: var(--shadow), var(--highlight); border-radius: 22px; overflow: hidden; background-clip: padding-box; overflow: hidden; background-clip: padding-box;
       transition: background 0.25s ease, backdrop-filter 0.25s ease, border-color 0.25s ease;
     }
     body.transparent-sidebar #sidebar,
@@ -440,7 +440,7 @@
   <div id="app-shell" class="pos-left">
     <aside id="dock-wrap">
       <div class="dock-pill servers no-scrollbar" id="servers-dock"></div>
-      <div class="dock-pill settings-pill"><button class="dock-btn" id="openSetupBtn" title="Appearance">Ã¢Å¡â„¢</button></div>
+      <div class="dock-pill settings-pill"><button class="dock-btn" id="openSetupBtn" title="Appearance">ÃƒÂ¢Ã…Â¡Ã¢â€žÂ¢</button></div>
     </aside>
 
     <div id="content-area">
@@ -458,10 +458,10 @@
         </div>
         <div class="server-header">
           <div class="server-title" id="activeServerTitle">RADAR Home</div>
-          <button class="icon-btn" id="deleteServerBtn" title="Eliminar servidor">Ã°Å¸â€”â€˜</button>
+          <button class="icon-btn" id="deleteServerBtn" title="Eliminar servidor">ÃƒÂ°Ã…Â¸Ã¢â‚¬â€Ã¢â‚¬Ëœ</button>
         </div>
         <div class="search-box">
-          <span style="font-size:12px;color:var(--muted)">Ã¢Å’â€¢</span>
+          <span style="font-size:12px;color:var(--muted)">ÃƒÂ¢Ã…â€™Ã¢â‚¬Â¢</span>
           <input id="channelSearch" placeholder="Buscar canal..." />
         </div>
         <div class="section-label"><span>Canales</span><button class="icon-btn" id="addChannelBtn" title="Nuevo canal">+</button></div>
@@ -482,7 +482,7 @@
               <option value="Villaverde" data-lat="40.345" data-lng="-3.696">Villaverde (aprox)</option>
               <option value="Centro / Sol" data-lat="40.416" data-lng="-3.703">Centro / Sol (aprox)</option>
               <option value="Getafe" data-lat="40.308" data-lng="-3.732">Getafe (aprox)</option>
-              <option value="LeganÃƒÂ©s" data-lat="40.327" data-lng="-3.763">LeganÃƒÂ©s (aprox)</option>
+              <option value="LeganÃƒÆ’Ã‚Â©s" data-lat="40.327" data-lng="-3.763">LeganÃƒÆ’Ã‚Â©s (aprox)</option>
             </select>
             <button class="pill" id="toggleMapBtn">Mostrar Mapa</button>
           </div>
@@ -493,7 +493,7 @@
             <div id="messages" class="no-scrollbar"></div>
             <div id="typing-bar">
               <div class="typing-dots"><span></span><span></span><span></span></div>
-              <span id="typing-text">Alguien estÃƒÂ¡ escribiendo...</span>
+              <span id="typing-text">Alguien estÃƒÆ’Ã‚Â¡ escribiendo...</span>
             </div>
             <form class="composer" id="chatForm">
               <input id="msgInput" placeholder="Escribe un mensaje..." autocomplete="off" />
@@ -512,7 +512,7 @@
   <!-- MODAL: APPEARANCE -->
   <div class="modal-backdrop" id="setupModal">
     <div class="modal no-scrollbar">
-      <div class="modal-head"><h2>Appearance</h2><button class="icon-btn" id="closeSetupX">Ã¢Å“â€¢</button></div>
+      <div class="modal-head"><h2>Appearance</h2><button class="icon-btn" id="closeSetupX">ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¢</button></div>
       <div class="field">
         <label>Theme</label>
         <div class="theme-grid">
@@ -526,7 +526,7 @@
         <div class="switch" id="glassToggle"></div>
       </div>
       <div class="field">
-        <label>PosiciÃƒÂ³n del dock</label>
+        <label>PosiciÃƒÆ’Ã‚Â³n del dock</label>
         <div class="grid-4" id="posGrid">
           <div class="opt-card" data-pos="left">Izquierda</div>
           <div class="opt-card" data-pos="top">Arriba</div>
@@ -548,7 +548,7 @@
         <h2>Tu Perfil</h2>
         <div style="display:flex;gap:8px;align-items:center">
           <button type="button" class="pill" id="toggleEditDrawerBtn">Editar perfil</button>
-          <button class="icon-btn" id="closeProfileX">Ã¢Å“â€¢</button>
+          <button class="icon-btn" id="closeProfileX">ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¢</button>
         </div>
       </div>
 
@@ -606,7 +606,7 @@
             <label>Widgets del perfil</label>
             <div class="add-section-menu">
               <button type="button" class="add-chip" data-sec="intereses">+ Intereses</button>
-              <button type="button" class="add-chip" data-sec="juegos">+ A quÃƒÂ© juego</button>
+              <button type="button" class="add-chip" data-sec="juegos">+ A quÃƒÆ’Ã‚Â© juego</button>
               <button type="button" class="add-chip" data-sec="cuentas">+ Cuentas</button>
               <button type="button" class="add-chip" data-sec="redes">+ Redes</button>
             </div>
@@ -626,7 +626,7 @@
   <!-- MODAL: VER PERFIL AJENO -->
   <div class="modal-backdrop" id="viewProfileModal">
     <div class="modal profile-shell no-scrollbar">
-      <div class="modal-head"><h2>Perfil</h2><button class="icon-btn" id="closeVpBtn">Ã¢Å“â€¢</button></div>
+      <div class="modal-head"><h2>Perfil</h2><button class="icon-btn" id="closeVpBtn">ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¢</button></div>
       <div class="preview-card-box">
         <div class="banner-preview" id="vpBanner">
           <div class="banner-avatar-float">
@@ -651,10 +651,10 @@
   <div class="modal-backdrop" id="serverModal">
     <div class="modal no-scrollbar">
       <h2>Crear servidor</h2>
-      <p class="modal-sub">MÃƒÂ¡ximo <strong>10 servidores creados activos</strong> por persona.</p>
+      <p class="modal-sub">MÃƒÆ’Ã‚Â¡ximo <strong>10 servidores creados activos</strong> por persona.</p>
       <div class="field"><label>Nombre</label><input type="text" id="newServerName" placeholder="Ej: Quedadas Madrid" maxlength="32" /></div>
-      <div class="field"><label>DescripciÃƒÂ³n (opcional)</label><input type="text" id="newServerDesc" placeholder="Ej: Planes, fotos y charlas" maxlength="60" /></div>
-      <div class="error-text" id="serverError">Has llegado al lÃƒÂ­mite de 10 servidores activos.</div>
+      <div class="field"><label>DescripciÃƒÆ’Ã‚Â³n (opcional)</label><input type="text" id="newServerDesc" placeholder="Ej: Planes, fotos y charlas" maxlength="60" /></div>
+      <div class="error-text" id="serverError">Has llegado al lÃƒÆ’Ã‚Â­mite de 10 servidores activos.</div>
       <div class="modal-actions"><button type="button" class="pill" id="closeServerBtn">Cancel</button><button type="button" class="pill primary" id="createServerBtn">Crear</button></div>
     </div>
   </div>
@@ -672,14 +672,14 @@
   <script>
     const MAX_SERVERS = 10;
     const WIDGET_META = {
-      intereses: { label: 'Intereses', icon: 'Ã¢Å“Â¦', mode: 'chips', placeholder: 'AÃƒÂ±ade un interÃƒÂ©s...' },
-      juegos:    { label: 'A quÃƒÂ© juego', icon: 'Ã°Å¸Å½Â®', mode: 'chips', placeholder: 'AÃƒÂ±ade un juego...' },
-      cuentas:   { label: 'Cuentas', icon: 'Ã°Å¸â€â€”', mode: 'conns', platforms: ['Steam', 'Riot', 'Epic', 'Roblox', 'PSN', 'Xbox'] },
-      redes:     { label: 'Redes', icon: 'Ã°Å¸Å’Â', mode: 'conns', platforms: ['Instagram', 'TikTok', 'Discord', 'GitHub', 'X / Twitter', 'YouTube'] }
+      intereses: { label: 'Intereses', icon: 'ÃƒÂ¢Ã…â€œÃ‚Â¦', mode: 'chips', placeholder: 'AÃƒÆ’Ã‚Â±ade un interÃƒÆ’Ã‚Â©s...' },
+      juegos:    { label: 'A quÃƒÆ’Ã‚Â© juego', icon: 'ÃƒÂ°Ã…Â¸Ã…Â½Ã‚Â®', mode: 'chips', placeholder: 'AÃƒÆ’Ã‚Â±ade un juego...' },
+      cuentas:   { label: 'Cuentas', icon: 'ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ¢â‚¬â€', mode: 'conns', platforms: ['Steam', 'Riot', 'Epic', 'Roblox', 'PSN', 'Xbox'] },
+      redes:     { label: 'Redes', icon: 'ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â', mode: 'conns', platforms: ['Instagram', 'TikTok', 'Discord', 'GitHub', 'X / Twitter', 'YouTube'] }
     };
     const PLAT_ICONS = {
-      Steam: 'Ã°Å¸Å½Â¯', Riot: 'Ã¢Å¡â€Ã¯Â¸Â', Epic: 'Ã¢Å¡Â¡', Roblox: 'Ã°Å¸Â§Â±', PSN: 'Ã°Å¸Å½Â®', Xbox: 'Ã°Å¸Å¸Â¢',
-      Instagram: 'Ã°Å¸â€œÂ¸', TikTok: 'Ã°Å¸Å½Âµ', Discord: 'Ã°Å¸â€™Â¬', GitHub: 'Ã°Å¸Ââ„¢', 'X / Twitter': 'Ã¢Å“â€“Ã¯Â¸Â', YouTube: 'Ã¢â€“Â¶Ã¯Â¸Â'
+      Steam: 'ÃƒÂ°Ã…Â¸Ã…Â½Ã‚Â¯', Riot: 'ÃƒÂ¢Ã…Â¡Ã¢â‚¬ÂÃƒÂ¯Ã‚Â¸Ã‚Â', Epic: 'ÃƒÂ¢Ã…Â¡Ã‚Â¡', Roblox: 'ÃƒÂ°Ã…Â¸Ã‚Â§Ã‚Â±', PSN: 'ÃƒÂ°Ã…Â¸Ã…Â½Ã‚Â®', Xbox: 'ÃƒÂ°Ã…Â¸Ã…Â¸Ã‚Â¢',
+      Instagram: 'ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â¸', TikTok: 'ÃƒÂ°Ã…Â¸Ã…Â½Ã‚Âµ', Discord: 'ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â¬', GitHub: 'ÃƒÂ°Ã…Â¸Ã‚ÂÃ¢â€žÂ¢', 'X / Twitter': 'ÃƒÂ¢Ã…â€œÃ¢â‚¬â€œÃƒÂ¯Ã‚Â¸Ã‚Â', YouTube: 'ÃƒÂ¢Ã¢â‚¬â€œÃ‚Â¶ÃƒÂ¯Ã‚Â¸Ã‚Â'
     };
 
     const wsUrl = 'wss://rdar.onrender.com/ws';
@@ -737,7 +737,7 @@
           const cw = document.createElement('div'); cw.className = 'chip-wrap';
           items.forEach(val => {
             const chip = document.createElement('span'); chip.className = 'w-chip';
-            chip.textContent = `${k === 'juegos' ? 'Ã°Å¸Å½Â® ' : ''}${val}`;
+            chip.textContent = `${k === 'juegos' ? 'ÃƒÂ°Ã…Â¸Ã…Â½Ã‚Â® ' : ''}${val}`;
             cw.appendChild(chip);
           });
           secDiv.appendChild(cw);
@@ -745,7 +745,7 @@
           const grid = document.createElement('div'); grid.className = 'conn-grid';
           items.forEach(conn => {
             const c = document.createElement('div'); c.className = 'conn-card';
-            c.innerHTML = `<div class="conn-icon">${PLAT_ICONS[conn.platform] || 'Ã°Å¸â€â€”'}</div><div class="conn-info"><div class="conn-plat">${conn.platform}</div><div class="conn-handle">${conn.handle}</div></div>`;
+            c.innerHTML = `<div class="conn-icon">${PLAT_ICONS[conn.platform] || 'ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ¢â‚¬â€'}</div><div class="conn-info"><div class="conn-plat">${conn.platform}</div><div class="conn-handle">${conn.handle}</div></div>`;
             grid.appendChild(c);
           });
           secDiv.appendChild(grid);
@@ -780,7 +780,7 @@
         const meta = WIDGET_META[key]; const items = tempWidgets[key] || [];
         const card = document.createElement('div'); card.className = 'widget-card';
         const head = document.createElement('div'); head.className = 'widget-head';
-        head.innerHTML = `<span>${meta.icon} ${meta.label}</span><button type="button" class="icon-btn" style="width:20px;height:20px;font-size:12px">Ã¢Å“â€¢</button>`;
+        head.innerHTML = `<span>${meta.icon} ${meta.label}</span><button type="button" class="icon-btn" style="width:20px;height:20px;font-size:12px">ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¢</button>`;
         head.querySelector('button').onclick = () => { delete tempWidgets[key]; renderEditorWidgets(); renderLivePreview(); };
         card.appendChild(head);
 
@@ -788,7 +788,7 @@
           const chipsWrap = document.createElement('div'); chipsWrap.className = 'chip-wrap';
           items.forEach((val, idx) => {
             const chip = document.createElement('span'); chip.className = 'w-chip';
-            chip.innerHTML = `${key === 'juegos' ? 'Ã°Å¸Å½Â® ' : ''}${val} <button type="button">Ãƒâ€”</button>`;
+            chip.innerHTML = `${key === 'juegos' ? 'ÃƒÂ°Ã…Â¸Ã…Â½Ã‚Â® ' : ''}${val} <button type="button">ÃƒÆ’Ã¢â‚¬â€</button>`;
             chip.querySelector('button').onclick = () => { tempWidgets[key].splice(idx, 1); renderEditorWidgets(); renderLivePreview(); };
             chipsWrap.appendChild(chip);
           });
@@ -804,7 +804,7 @@
           const grid = document.createElement('div'); grid.className = 'conn-grid';
           items.forEach((conn, idx) => {
             const c = document.createElement('div'); c.className = 'conn-card';
-            c.innerHTML = `<div class="conn-icon">${PLAT_ICONS[conn.platform] || 'Ã°Å¸â€â€”'}</div><div class="conn-info"><div class="conn-plat">${conn.platform}</div><div class="conn-handle">${conn.handle}</div></div><button type="button" class="conn-del">Ãƒâ€”</button>`;
+            c.innerHTML = `<div class="conn-icon">${PLAT_ICONS[conn.platform] || 'ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ¢â‚¬â€'}</div><div class="conn-info"><div class="conn-plat">${conn.platform}</div><div class="conn-handle">${conn.handle}</div></div><button type="button" class="conn-del">ÃƒÆ’Ã¢â‚¬â€</button>`;
             c.querySelector('.conn-del').onclick = () => { tempWidgets[key].splice(idx, 1); renderEditorWidgets(); renderLivePreview(); };
             grid.appendChild(c);
           });
@@ -870,7 +870,7 @@
       const srv = getActiveServer();
       const filter = (document.getElementById('channelSearch').value || '').toLowerCase();
       document.getElementById('activeServerTitle').textContent = srv.name;
-      document.getElementById('activeServerDesc').textContent = srv.desc ? `Ã¢â‚¬â€ ${srv.desc}` : '';
+      document.getElementById('activeServerDesc').textContent = srv.desc ? `ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ${srv.desc}` : '';
       document.getElementById('activeChannelTitle').textContent = `# ${activeChannel}`;
       const list = document.getElementById('channels-list'); list.innerHTML = '';
       srv.channels.filter(c => c.includes(filter)).forEach(ch => {
@@ -965,7 +965,7 @@
       const txt = document.getElementById('typing-text');
       if (uniqueNames.length === 0) bar.classList.remove('active');
       else {
-        txt.innerHTML = `<strong>${uniqueNames.join(', ')}</strong> ${uniqueNames.length === 1 ? 'estÃƒÂ¡ escribiendo...' : 'estÃƒÂ¡n escribiendo...'}`;
+        txt.innerHTML = `<strong>${uniqueNames.join(', ')}</strong> ${uniqueNames.length === 1 ? 'estÃƒÆ’Ã‚Â¡ escribiendo...' : 'estÃƒÆ’Ã‚Â¡n escribiendo...'}`;
         bar.classList.add('active');
       }
     }
@@ -1105,7 +1105,7 @@
         widgets: JSON.parse(JSON.stringify(tempWidgets))
       };
       knownProfiles[profile.name] = profile;
-      try { localStorage.setItem('r10_profile', JSON.stringify(profile)); } catch(_) { alert('La imagen es muy pesada, prueba una mÃƒÂ¡s pequeÃƒÂ±a.'); }
+      try { localStorage.setItem('r10_profile', JSON.stringify(profile)); } catch(_) { alert('La imagen es muy pesada, prueba una mÃƒÆ’Ã‚Â¡s pequeÃƒÆ’Ã‚Â±a.'); }
       renderProfileSide(); renderMessages(); setEditDrawerOpen(false);
       if (profile.status === 'online') sendSeenReceipt();
     };
@@ -1123,7 +1123,7 @@
     };
     document.getElementById('deleteServerBtn').onclick = () => {
       if (servers.length <= 1) return alert('Necesitas al menos 1 servidor.');
-      const srv = getActiveServer(); if (!confirm(`Ã‚Â¿Eliminar "${srv.name}"?`)) return;
+      const srv = getActiveServer(); if (!confirm(`Ãƒâ€šÃ‚Â¿Eliminar "${srv.name}"?`)) return;
       servers = servers.filter(s => s.id !== srv.id); saveServers();
       activeServerId = servers[0].id; activeChannel = servers[0].channels[0]; renderAll();
     };
@@ -1140,7 +1140,7 @@
     applyTheme(theme); applyGlass(glass); applyBarPos(barPos); renderAll();
     if (!localStorage.getItem('r10_onboarded')) document.getElementById('setupModal').classList.add('open');
   </script>
-<!-- ===== RDAR AUTH OVERLAY ===== -->
+<!-- ===== RDAR AUTH & DM ===== -->
 <style>
   #rdarAuthOverlay {
     position: fixed; inset: 0; z-index: 99999;
@@ -1174,21 +1174,57 @@
     background: #22c55e; color: #052e16; font-weight: 700; font-size: 14px;
     cursor: pointer; margin-top: 4px;
   }
-  .ra-submit:disabled { opacity: 0.6; cursor: wait; }
   .ra-err { font-size: 12px; color: #f87171; min-height: 16px; margin-top: 8px; text-align: center; }
   .ra-hint { font-size: 11px; color: #71717a; margin-top: 6px; line-height: 1.4; }
+
+  /* Botón DM en la barra izquierda */
+  #rdarDmToggle {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.14); background: #18181b; color: #fff;
+    font-size: 18px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; margin: 0 auto 8px auto; transition: 0.2s;
+  }
+  #rdarDmToggle:hover, #rdarDmToggle.active { background: #22c55e; color: #052e16; border-radius: 14px; }
+
+  /* Panel DM superpuesto en la zona central */
+  #rdarDmView {
+    position: fixed; inset: 18px 18px 18px 92px; z-index: 9000;
+    background: #111114; border: 1px solid #27272a; border-radius: 22px;
+    display: none; overflow: hidden; color: #f4f4f5;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  #rdarDmView.open { display: flex; }
+  .dm-side {
+    width: 240px; background: #0c0c0e; border-right: 1px solid #222227;
+    padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .dm-main { flex: 1; display: flex; flex-direction: column; }
+  .dm-head {
+    height: 60px; border-bottom: 1px solid #222227; padding: 0 18px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .dm-actions { display: flex; gap: 8px; }
+  .dm-ico-btn {
+    background: #18181b; border: 1px solid #27272a; color: #fff;
+    border-radius: 10px; padding: 7px 11px; font-size: 14px; cursor: pointer;
+  }
+  .dm-ico-btn:hover { border-color: #22c55e; }
+  .dm-empty {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    color: #71717a; font-size: 14px;
+  }
 </style>
 
+<!-- Pantalla Login / Registro -->
 <div id="rdarAuthOverlay">
   <div class="ra-card">
     <div class="ra-title">RDAR</div>
     <div class="ra-sub">Inicia sesión o crea tu cuenta</div>
-
     <div class="ra-tabs">
       <button type="button" class="ra-tab active" id="raTabLogin">Entrar</button>
       <button type="button" class="ra-tab" id="raTabReg">Crear cuenta</button>
     </div>
-
     <form id="raForm">
       <div class="ra-field">
         <label id="raUserLabel">Usuario o correo</label>
@@ -1211,8 +1247,32 @@
   </div>
 </div>
 
+<!-- Vista Mensajes Directos (estilo Discord) -->
+<div id="rdarDmView">
+  <div class="dm-side">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:14px;">Mensajes directos</strong>
+      <button class="dm-ico-btn" id="rdarDmClose" style="padding:3px 8px;">✕</button>
+    </div>
+    <div style="font-size:12px;color:#71717a;padding-top:8px;">
+      Sin conversaciones todavía.
+    </div>
+  </div>
+  <div class="dm-main">
+    <div class="dm-head">
+      <div style="font-weight:700;font-size:14px;">💬 Mensajes Directos</div>
+      <div class="dm-actions">
+        <button class="dm-ico-btn" title="Llamada de voz" onclick="alert('Llamada de voz (próximo paso)')">📞</button>
+        <button class="dm-ico-btn" title="Videollamada" onclick="alert('Videollamada (próximo paso)')">🎥</button>
+      </div>
+    </div>
+    <div class="dm-empty">Selecciona una conversación para empezar a chatear o llamar.</div>
+  </div>
+</div>
+
 <script>
 (() => {
+  // === AUTH ===
   const overlay = document.getElementById('rdarAuthOverlay');
   const form = document.getElementById('raForm');
   const tabLogin = document.getElementById('raTabLogin');
@@ -1225,14 +1285,12 @@
   const submitBtn = document.getElementById('raSubmit');
   const errBox = document.getElementById('raErr');
   const hintBox = document.getElementById('raHint');
-
   let mode = 'login';
 
   function getApiBase() {
     if (location.protocol === 'http:' || location.protocol === 'https:') return '';
     return 'https://rdar.onrender.com';
   }
-
   function applySession(data) {
     localStorage.setItem('rdar_token', data.token);
     localStorage.setItem('rdar_user', data.username);
@@ -1244,14 +1302,11 @@
     }
     overlay.classList.add('hidden');
   }
-
   if (localStorage.getItem('rdar_token') && localStorage.getItem('rdar_user')) {
     overlay.classList.add('hidden');
   }
-
   function setMode(m) {
-    mode = m;
-    errBox.textContent = '';
+    mode = m; errBox.textContent = '';
     tabLogin.classList.toggle('active', m === 'login');
     tabReg.classList.toggle('active', m === 'register');
     emailWrap.style.display = m === 'register' ? 'flex' : 'none';
@@ -1260,39 +1315,47 @@
     submitBtn.textContent = m === 'login' ? 'Entrar' : 'Crear cuenta';
     emailInput.required = m === 'register';
   }
-
   tabLogin.onclick = () => setMode('login');
   tabReg.onclick = () => setMode('register');
 
   form.onsubmit = async (e) => {
-    e.preventDefault();
-    errBox.textContent = '';
-    submitBtn.disabled = true;
+    e.preventDefault(); errBox.textContent = ''; submitBtn.disabled = true;
     try {
       const url = getApiBase() + (mode === 'login' ? '/api/login' : '/api/register');
       const body = mode === 'login'
         ? { identifier: userInput.value.trim(), password: passInput.value }
         : { username: userInput.value.trim(), email: emailInput.value.trim(), password: passInput.value };
-
       const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        errBox.textContent = data.error || 'No se pudo completar la operación.';
-      } else {
-        applySession(data);
-      }
-    } catch {
-      errBox.textContent = 'No se pudo conectar con el servidor.';
-    } finally {
-      submitBtn.disabled = false;
-    }
+      if (!res.ok) errBox.textContent = data.error || 'No se pudo completar.';
+      else applySession(data);
+    } catch { errBox.textContent = 'No se pudo conectar con el servidor.'; }
+    finally { submitBtn.disabled = false; }
   };
+
+  // === BOTON DM EN LA BARRA IZQUIERDA ===
+  const dmView = document.getElementById('rdarDmView');
+  const dmClose = document.getElementById('rdarDmClose');
+  const dmBtn = document.createElement('button');
+  dmBtn.id = 'rdarDmToggle';
+  dmBtn.title = 'Mensajes Directos';
+  dmBtn.textContent = '💬';
+  dmBtn.onclick = () => {
+    dmView.classList.toggle('open');
+    dmBtn.classList.toggle('active');
+  };
+  dmClose.onclick = () => {
+    dmView.classList.remove('open');
+    dmBtn.classList.remove('active');
+  };
+  const firstDockBtn = document.querySelector('.dock-btn');
+  if (firstDockBtn && firstDockBtn.parentElement) {
+    firstDockBtn.parentElement.insertBefore(dmBtn, firstDockBtn);
+  }
 })();
 </script>
-<!-- ===== END RDAR AUTH OVERLAY ===== -->
+<!-- ===== END RDAR AUTH & DM ===== -->
 </body>
 </html>
