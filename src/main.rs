@@ -1,4 +1,4 @@
-use axum::{
+﻿use axum::{
     extract::{
         ws::{Message, WebSocket, WebSocketUpgrade},
         State,
@@ -22,6 +22,7 @@ use std::{
     sync::{Arc, Mutex},
     time::{SystemTime, UNIX_EPOCH},
 };
+use sqlx::{postgres::PgPoolOptions, PgPool, Row};
 use tokio::sync::broadcast;
 
 const INDEX_HTML: &str = include_str!("../static/index.html");
@@ -94,6 +95,7 @@ struct AppState {
     zones: Mutex<HashMap<String, serde_json::Value>>,
     users: Mutex<HashMap<String, UserRecord>>, // key: username en minusculas
     jwt_secret: String,
+    db: Option<PgPool>,
 }
 
 fn load_users() -> HashMap<String, UserRecord> {
@@ -231,27 +233,41 @@ async fn login_handler(
 ) -> impl IntoResponse {
     let ident = req.identifier.trim().to_lowercase();
     let user_opt = {
-        let users = state.users.lock().unwrap();
+        let users = state.users.lock().unwrap_or_else(|e| e.into_inner());
         users
             .get(&ident)
             .cloned()
-            .or_else(|| users.values().find(|u| u.email == ident).cloned())
+            .or_else(|| users.values().find(|u| u.email.to_lowercase() == ident).cloned())
     };
 
     let Some(user) = user_opt else {
-        return (StatusCode::UNAUTHORIZED, Json(ErrorRes { error: "Usuario o contraseña incorrectos.".into() })).into_response();
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(ErrorRes { error: "Usuario o contraseña incorrectos.".into() }),
+        )
+            .into_response();
     };
 
     let parsed_hash = match PasswordHash::new(&user.password_hash) {
         Ok(h) => h,
-        Err(_) => return (StatusCode::INTERNAL_SERVER_ERROR, Json(ErrorRes { error: "Error interno.".into() })).into_response(),
+        Err(_) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(ErrorRes { error: "Error interno.".into() }),
+            )
+                .into_response();
+        }
     };
 
     if Argon2::default()
         .verify_password(req.password.as_bytes(), &parsed_hash)
         .is_err()
     {
-        return (StatusCode::UNAUTHORIZED, Json(ErrorRes { error: "Usuario o contraseña incorrectos.".into() })).into_response();
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(ErrorRes { error: "Usuario o contraseña incorrectos.".into() }),
+        )
+            .into_response();
     }
 
     let token = make_token(&user.username, &state.jwt_secret);
@@ -287,6 +303,30 @@ async fn handle_socket(socket: WebSocket, state: Arc<AppState>) {
         }
     }
 
+    if let Some(pool) = &state.db {
+        if let Ok(rows) = sqlx::query(
+            "SELECT user_name, text, zone FROM messages ORDER BY id DESC LIMIT 50"
+        )
+        .fetch_all(pool)
+        .await
+        {
+            for row in rows.into_iter().rev() {
+                let user: String = row.get("user_name");
+                let text: String = row.get("text");
+                let zone: Option<String> = row.get("zone");
+                let payload = serde_json::json!({
+                    "type": "chat",
+                    "user": user,
+                    "text": text,
+                    "zone": zone
+                }).to_string();
+                if sender.send(Message::Text(payload)).await.is_err() {
+                    return;
+                }
+            }
+        }
+    }
+
     let mut send_task = tokio::spawn(async move {
         while let Ok(msg) = rx.recv().await {
             if sender.send(Message::Text(msg)).await.is_err() {
@@ -307,7 +347,25 @@ async fn handle_socket(socket: WebSocket, state: Arc<AppState>) {
                             let _ = tx.send(text);
                         }
                     }
-                    ClientEvent::Chat { .. } => {
+                    ClientEvent::Chat { ref user, text: ref msg_text, ref zone } => {
+                        let is_rtc = msg_text.contains("\"__r10\"") && msg_text.contains("\"rtc\"");
+                        if !is_rtc {
+                            if let Some(pool) = state_clone.db.clone() {
+                                let u = user.clone();
+                                let t = msg_text.clone();
+                                let z = zone.clone();
+                                tokio::spawn(async move {
+                                    let _ = sqlx::query(
+                                        "INSERT INTO messages (server_id, channel, user_name, text, zone) VALUES ('general', 'general', $1, $2, $3)"
+                                    )
+                                    .bind(u)
+                                    .bind(t)
+                                    .bind(z)
+                                    .execute(&pool)
+                                    .await;
+                                });
+                            }
+                        }
                         let _ = tx.send(text);
                     }
                 }
@@ -325,11 +383,30 @@ async fn handle_socket(socket: WebSocket, state: Arc<AppState>) {
 async fn main() {
     let (tx, _rx) = broadcast::channel(100);
     let jwt_secret = std::env::var("JWT_SECRET").unwrap_or_else(|_| "rdar-dev-secret-change-in-render".into());
+    let db = match std::env::var("DATABASE_URL") {
+        Ok(url) if !url.trim().is_empty() => {
+            match PgPoolOptions::new().max_connections(5).connect(&url).await {
+                Ok(pool) => {
+                    println!("[RDAR] Conectado a Neon Postgres.");
+                    Some(pool)
+                }
+                Err(e) => {
+                    eprintln!("[RDAR] Error conectando a Neon: {e}");
+                    None
+                }
+            }
+        }
+        _ => {
+            println!("[RDAR] DATABASE_URL no definida; modo sin persistencia.");
+            None
+        }
+    };
     let state = Arc::new(AppState {
         tx,
         zones: Mutex::new(HashMap::new()),
         users: Mutex::new(load_users()),
         jwt_secret,
+        db,
     });
 
     let app = Router::new()
