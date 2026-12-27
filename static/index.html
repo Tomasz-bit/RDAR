@@ -100,7 +100,7 @@
 
     .panel {
       background: var(--surface); border: 1px solid var(--border);
-      box-shadow: var(--shadow), var(--highlight); border-radius: 22px;
+      box-shadow: var(--shadow), var(--highlight); border-radius: 22px; overflow: hidden; background-clip: padding-box;
       transition: background 0.25s ease, backdrop-filter 0.25s ease, border-color 0.25s ease;
     }
     body.transparent-sidebar #sidebar,
@@ -440,7 +440,7 @@
   <div id="app-shell" class="pos-left">
     <aside id="dock-wrap">
       <div class="dock-pill servers no-scrollbar" id="servers-dock"></div>
-      <div class="dock-pill settings-pill"><button class="dock-btn" id="openSetupBtn" title="Appearance">⚙</button></div>
+      <div class="dock-pill settings-pill"><button class="dock-btn" id="openSetupBtn" title="Appearance">Ã¢Å¡â„¢</button></div>
     </aside>
 
     <div id="content-area">
@@ -458,10 +458,10 @@
         </div>
         <div class="server-header">
           <div class="server-title" id="activeServerTitle">RADAR Home</div>
-          <button class="icon-btn" id="deleteServerBtn" title="Eliminar servidor">🗑</button>
+          <button class="icon-btn" id="deleteServerBtn" title="Eliminar servidor">Ã°Å¸â€”â€˜</button>
         </div>
         <div class="search-box">
-          <span style="font-size:12px;color:var(--muted)">⌕</span>
+          <span style="font-size:12px;color:var(--muted)">Ã¢Å’â€¢</span>
           <input id="channelSearch" placeholder="Buscar canal..." />
         </div>
         <div class="section-label"><span>Canales</span><button class="icon-btn" id="addChannelBtn" title="Nuevo canal">+</button></div>
@@ -482,7 +482,7 @@
               <option value="Villaverde" data-lat="40.345" data-lng="-3.696">Villaverde (aprox)</option>
               <option value="Centro / Sol" data-lat="40.416" data-lng="-3.703">Centro / Sol (aprox)</option>
               <option value="Getafe" data-lat="40.308" data-lng="-3.732">Getafe (aprox)</option>
-              <option value="Leganés" data-lat="40.327" data-lng="-3.763">Leganés (aprox)</option>
+              <option value="LeganÃƒÂ©s" data-lat="40.327" data-lng="-3.763">LeganÃƒÂ©s (aprox)</option>
             </select>
             <button class="pill" id="toggleMapBtn">Mostrar Mapa</button>
           </div>
@@ -493,7 +493,7 @@
             <div id="messages" class="no-scrollbar"></div>
             <div id="typing-bar">
               <div class="typing-dots"><span></span><span></span><span></span></div>
-              <span id="typing-text">Alguien está escribiendo...</span>
+              <span id="typing-text">Alguien estÃƒÂ¡ escribiendo...</span>
             </div>
             <form class="composer" id="chatForm">
               <input id="msgInput" placeholder="Escribe un mensaje..." autocomplete="off" />
@@ -512,7 +512,7 @@
   <!-- MODAL: APPEARANCE -->
   <div class="modal-backdrop" id="setupModal">
     <div class="modal no-scrollbar">
-      <div class="modal-head"><h2>Appearance</h2><button class="icon-btn" id="closeSetupX">✕</button></div>
+      <div class="modal-head"><h2>Appearance</h2><button class="icon-btn" id="closeSetupX">Ã¢Å“â€¢</button></div>
       <div class="field">
         <label>Theme</label>
         <div class="theme-grid">
@@ -526,7 +526,7 @@
         <div class="switch" id="glassToggle"></div>
       </div>
       <div class="field">
-        <label>Posición del dock</label>
+        <label>PosiciÃƒÂ³n del dock</label>
         <div class="grid-4" id="posGrid">
           <div class="opt-card" data-pos="left">Izquierda</div>
           <div class="opt-card" data-pos="top">Arriba</div>
@@ -548,7 +548,7 @@
         <h2>Tu Perfil</h2>
         <div style="display:flex;gap:8px;align-items:center">
           <button type="button" class="pill" id="toggleEditDrawerBtn">Editar perfil</button>
-          <button class="icon-btn" id="closeProfileX">✕</button>
+          <button class="icon-btn" id="closeProfileX">Ã¢Å“â€¢</button>
         </div>
       </div>
 
@@ -606,7 +606,7 @@
             <label>Widgets del perfil</label>
             <div class="add-section-menu">
               <button type="button" class="add-chip" data-sec="intereses">+ Intereses</button>
-              <button type="button" class="add-chip" data-sec="juegos">+ A qué juego</button>
+              <button type="button" class="add-chip" data-sec="juegos">+ A quÃƒÂ© juego</button>
               <button type="button" class="add-chip" data-sec="cuentas">+ Cuentas</button>
               <button type="button" class="add-chip" data-sec="redes">+ Redes</button>
             </div>
@@ -626,7 +626,7 @@
   <!-- MODAL: VER PERFIL AJENO -->
   <div class="modal-backdrop" id="viewProfileModal">
     <div class="modal profile-shell no-scrollbar">
-      <div class="modal-head"><h2>Perfil</h2><button class="icon-btn" id="closeVpBtn">✕</button></div>
+      <div class="modal-head"><h2>Perfil</h2><button class="icon-btn" id="closeVpBtn">Ã¢Å“â€¢</button></div>
       <div class="preview-card-box">
         <div class="banner-preview" id="vpBanner">
           <div class="banner-avatar-float">
@@ -651,10 +651,10 @@
   <div class="modal-backdrop" id="serverModal">
     <div class="modal no-scrollbar">
       <h2>Crear servidor</h2>
-      <p class="modal-sub">Máximo <strong>10 servidores creados activos</strong> por persona.</p>
+      <p class="modal-sub">MÃƒÂ¡ximo <strong>10 servidores creados activos</strong> por persona.</p>
       <div class="field"><label>Nombre</label><input type="text" id="newServerName" placeholder="Ej: Quedadas Madrid" maxlength="32" /></div>
-      <div class="field"><label>Descripción (opcional)</label><input type="text" id="newServerDesc" placeholder="Ej: Planes, fotos y charlas" maxlength="60" /></div>
-      <div class="error-text" id="serverError">Has llegado al límite de 10 servidores activos.</div>
+      <div class="field"><label>DescripciÃƒÂ³n (opcional)</label><input type="text" id="newServerDesc" placeholder="Ej: Planes, fotos y charlas" maxlength="60" /></div>
+      <div class="error-text" id="serverError">Has llegado al lÃƒÂ­mite de 10 servidores activos.</div>
       <div class="modal-actions"><button type="button" class="pill" id="closeServerBtn">Cancel</button><button type="button" class="pill primary" id="createServerBtn">Crear</button></div>
     </div>
   </div>
@@ -672,14 +672,14 @@
   <script>
     const MAX_SERVERS = 10;
     const WIDGET_META = {
-      intereses: { label: 'Intereses', icon: '✦', mode: 'chips', placeholder: 'Añade un interés...' },
-      juegos:    { label: 'A qué juego', icon: '🎮', mode: 'chips', placeholder: 'Añade un juego...' },
-      cuentas:   { label: 'Cuentas', icon: '🔗', mode: 'conns', platforms: ['Steam', 'Riot', 'Epic', 'Roblox', 'PSN', 'Xbox'] },
-      redes:     { label: 'Redes', icon: '🌐', mode: 'conns', platforms: ['Instagram', 'TikTok', 'Discord', 'GitHub', 'X / Twitter', 'YouTube'] }
+      intereses: { label: 'Intereses', icon: 'Ã¢Å“Â¦', mode: 'chips', placeholder: 'AÃƒÂ±ade un interÃƒÂ©s...' },
+      juegos:    { label: 'A quÃƒÂ© juego', icon: 'Ã°Å¸Å½Â®', mode: 'chips', placeholder: 'AÃƒÂ±ade un juego...' },
+      cuentas:   { label: 'Cuentas', icon: 'Ã°Å¸â€â€”', mode: 'conns', platforms: ['Steam', 'Riot', 'Epic', 'Roblox', 'PSN', 'Xbox'] },
+      redes:     { label: 'Redes', icon: 'Ã°Å¸Å’Â', mode: 'conns', platforms: ['Instagram', 'TikTok', 'Discord', 'GitHub', 'X / Twitter', 'YouTube'] }
     };
     const PLAT_ICONS = {
-      Steam: '🎯', Riot: '⚔️', Epic: '⚡', Roblox: '🧱', PSN: '🎮', Xbox: '🟢',
-      Instagram: '📸', TikTok: '🎵', Discord: '💬', GitHub: '🐙', 'X / Twitter': '✖️', YouTube: '▶️'
+      Steam: 'Ã°Å¸Å½Â¯', Riot: 'Ã¢Å¡â€Ã¯Â¸Â', Epic: 'Ã¢Å¡Â¡', Roblox: 'Ã°Å¸Â§Â±', PSN: 'Ã°Å¸Å½Â®', Xbox: 'Ã°Å¸Å¸Â¢',
+      Instagram: 'Ã°Å¸â€œÂ¸', TikTok: 'Ã°Å¸Å½Âµ', Discord: 'Ã°Å¸â€™Â¬', GitHub: 'Ã°Å¸Ââ„¢', 'X / Twitter': 'Ã¢Å“â€“Ã¯Â¸Â', YouTube: 'Ã¢â€“Â¶Ã¯Â¸Â'
     };
 
     const wsUrl = 'wss://rdar.onrender.com/ws';
@@ -737,7 +737,7 @@
           const cw = document.createElement('div'); cw.className = 'chip-wrap';
           items.forEach(val => {
             const chip = document.createElement('span'); chip.className = 'w-chip';
-            chip.textContent = `${k === 'juegos' ? '🎮 ' : ''}${val}`;
+            chip.textContent = `${k === 'juegos' ? 'Ã°Å¸Å½Â® ' : ''}${val}`;
             cw.appendChild(chip);
           });
           secDiv.appendChild(cw);
@@ -745,7 +745,7 @@
           const grid = document.createElement('div'); grid.className = 'conn-grid';
           items.forEach(conn => {
             const c = document.createElement('div'); c.className = 'conn-card';
-            c.innerHTML = `<div class="conn-icon">${PLAT_ICONS[conn.platform] || '🔗'}</div><div class="conn-info"><div class="conn-plat">${conn.platform}</div><div class="conn-handle">${conn.handle}</div></div>`;
+            c.innerHTML = `<div class="conn-icon">${PLAT_ICONS[conn.platform] || 'Ã°Å¸â€â€”'}</div><div class="conn-info"><div class="conn-plat">${conn.platform}</div><div class="conn-handle">${conn.handle}</div></div>`;
             grid.appendChild(c);
           });
           secDiv.appendChild(grid);
@@ -780,7 +780,7 @@
         const meta = WIDGET_META[key]; const items = tempWidgets[key] || [];
         const card = document.createElement('div'); card.className = 'widget-card';
         const head = document.createElement('div'); head.className = 'widget-head';
-        head.innerHTML = `<span>${meta.icon} ${meta.label}</span><button type="button" class="icon-btn" style="width:20px;height:20px;font-size:12px">✕</button>`;
+        head.innerHTML = `<span>${meta.icon} ${meta.label}</span><button type="button" class="icon-btn" style="width:20px;height:20px;font-size:12px">Ã¢Å“â€¢</button>`;
         head.querySelector('button').onclick = () => { delete tempWidgets[key]; renderEditorWidgets(); renderLivePreview(); };
         card.appendChild(head);
 
@@ -788,7 +788,7 @@
           const chipsWrap = document.createElement('div'); chipsWrap.className = 'chip-wrap';
           items.forEach((val, idx) => {
             const chip = document.createElement('span'); chip.className = 'w-chip';
-            chip.innerHTML = `${key === 'juegos' ? '🎮 ' : ''}${val} <button type="button">×</button>`;
+            chip.innerHTML = `${key === 'juegos' ? 'Ã°Å¸Å½Â® ' : ''}${val} <button type="button">Ãƒâ€”</button>`;
             chip.querySelector('button').onclick = () => { tempWidgets[key].splice(idx, 1); renderEditorWidgets(); renderLivePreview(); };
             chipsWrap.appendChild(chip);
           });
@@ -804,7 +804,7 @@
           const grid = document.createElement('div'); grid.className = 'conn-grid';
           items.forEach((conn, idx) => {
             const c = document.createElement('div'); c.className = 'conn-card';
-            c.innerHTML = `<div class="conn-icon">${PLAT_ICONS[conn.platform] || '🔗'}</div><div class="conn-info"><div class="conn-plat">${conn.platform}</div><div class="conn-handle">${conn.handle}</div></div><button type="button" class="conn-del">×</button>`;
+            c.innerHTML = `<div class="conn-icon">${PLAT_ICONS[conn.platform] || 'Ã°Å¸â€â€”'}</div><div class="conn-info"><div class="conn-plat">${conn.platform}</div><div class="conn-handle">${conn.handle}</div></div><button type="button" class="conn-del">Ãƒâ€”</button>`;
             c.querySelector('.conn-del').onclick = () => { tempWidgets[key].splice(idx, 1); renderEditorWidgets(); renderLivePreview(); };
             grid.appendChild(c);
           });
@@ -870,7 +870,7 @@
       const srv = getActiveServer();
       const filter = (document.getElementById('channelSearch').value || '').toLowerCase();
       document.getElementById('activeServerTitle').textContent = srv.name;
-      document.getElementById('activeServerDesc').textContent = srv.desc ? `— ${srv.desc}` : '';
+      document.getElementById('activeServerDesc').textContent = srv.desc ? `Ã¢â‚¬â€ ${srv.desc}` : '';
       document.getElementById('activeChannelTitle').textContent = `# ${activeChannel}`;
       const list = document.getElementById('channels-list'); list.innerHTML = '';
       srv.channels.filter(c => c.includes(filter)).forEach(ch => {
@@ -965,7 +965,7 @@
       const txt = document.getElementById('typing-text');
       if (uniqueNames.length === 0) bar.classList.remove('active');
       else {
-        txt.innerHTML = `<strong>${uniqueNames.join(', ')}</strong> ${uniqueNames.length === 1 ? 'está escribiendo...' : 'están escribiendo...'}`;
+        txt.innerHTML = `<strong>${uniqueNames.join(', ')}</strong> ${uniqueNames.length === 1 ? 'estÃƒÂ¡ escribiendo...' : 'estÃƒÂ¡n escribiendo...'}`;
         bar.classList.add('active');
       }
     }
@@ -1105,7 +1105,7 @@
         widgets: JSON.parse(JSON.stringify(tempWidgets))
       };
       knownProfiles[profile.name] = profile;
-      try { localStorage.setItem('r10_profile', JSON.stringify(profile)); } catch(_) { alert('La imagen es muy pesada, prueba una más pequeña.'); }
+      try { localStorage.setItem('r10_profile', JSON.stringify(profile)); } catch(_) { alert('La imagen es muy pesada, prueba una mÃƒÂ¡s pequeÃƒÂ±a.'); }
       renderProfileSide(); renderMessages(); setEditDrawerOpen(false);
       if (profile.status === 'online') sendSeenReceipt();
     };
@@ -1123,7 +1123,7 @@
     };
     document.getElementById('deleteServerBtn').onclick = () => {
       if (servers.length <= 1) return alert('Necesitas al menos 1 servidor.');
-      const srv = getActiveServer(); if (!confirm(`¿Eliminar "${srv.name}"?`)) return;
+      const srv = getActiveServer(); if (!confirm(`Ã‚Â¿Eliminar "${srv.name}"?`)) return;
       servers = servers.filter(s => s.id !== srv.id); saveServers();
       activeServerId = servers[0].id; activeChannel = servers[0].channels[0]; renderAll();
     };
@@ -1140,321 +1140,159 @@
     applyTheme(theme); applyGlass(glass); applyBarPos(barPos); renderAll();
     if (!localStorage.getItem('r10_onboarded')) document.getElementById('setupModal').classList.add('open');
   </script>
-<!-- ===== RDAR VOICE & DM MODULE ===== -->
+<!-- ===== RDAR AUTH OVERLAY ===== -->
 <style>
-  #rdarVoiceDock {
-    position: fixed; right: 18px; bottom: 18px; z-index: 9999;
-    display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
-    font-family: system-ui, -apple-system, sans-serif;
+  #rdarAuthOverlay {
+    position: fixed; inset: 0; z-index: 99999;
+    background: rgba(10, 10, 11, 0.96); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, sans-serif; color: #f4f4f5;
   }
-  #rdarVoiceToggle {
-    background: #0A0A0B; color: #fff; border: 1px solid #2b2b30;
-    border-radius: 12px; padding: 10px 14px; cursor: pointer;
-    display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px;
-    box-shadow: 0 8px 24px rgba(0,0,0,.45);
+  #rdarAuthOverlay.hidden { display: none; }
+  .ra-card {
+    width: 360px; max-width: 92vw; background: #111114;
+    border: 1px solid #27272a; border-radius: 20px; padding: 26px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
   }
-  #rdarVoiceToggle:hover { border-color: #22c55e; }
-  #rdarVoicePanel {
-    width: 310px; max-height: 440px; background: #0A0A0B; color: #e5e5e7;
-    border: 1px solid #27272a; border-radius: 14px; padding: 12px;
-    box-shadow: 0 12px 32px rgba(0,0,0,.6); display: none; flex-direction: column; gap: 10px;
+  .ra-title { font-size: 20px; font-weight: 800; letter-spacing: 0.08em; text-align: center; margin-bottom: 4px; }
+  .ra-sub { font-size: 12px; color: #a1a1aa; text-align: center; margin-bottom: 18px; }
+  .ra-tabs { display: flex; gap: 6px; margin-bottom: 16px; }
+  .ra-tab {
+    flex: 1; padding: 8px; border-radius: 10px; border: 1px solid #27272a;
+    background: #18181b; color: #a1a1aa; font-weight: 600; font-size: 13px; cursor: pointer;
   }
-  #rdarVoicePanel.open { display: flex; }
-  .rv-tabs { display: flex; gap: 6px; }
-  .rv-tab {
-    flex: 1; background: #141417; color: #a1a1aa; border: 1px solid #27272a;
-    border-radius: 8px; padding: 6px; font-size: 12px; cursor: pointer; font-weight: 600;
+  .ra-tab.active { background: #f4f4f5; color: #0a0a0b; border-color: #f4f4f5; }
+  .ra-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+  .ra-field label { font-size: 12px; color: #a1a1aa; }
+  .ra-field input {
+    background: #0a0a0b; border: 1px solid #27272a; border-radius: 10px;
+    padding: 10px 12px; color: #fff; font-size: 13px; outline: none;
   }
-  .rv-tab.active { background: #1f1f24; color: #fff; border-color: #22c55e; }
-  .rv-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
-  .rv-item {
-    display: flex; align-items: center; justify-content: space-between;
-    background: #141417; border: 1px solid #222227; border-radius: 10px;
-    padding: 8px 10px; font-size: 13px;
+  .ra-field input:focus { border-color: #22c55e; }
+  .ra-submit {
+    width: 100%; padding: 11px; border-radius: 10px; border: none;
+    background: #22c55e; color: #052e16; font-weight: 700; font-size: 14px;
+    cursor: pointer; margin-top: 4px;
   }
-  .rv-btn {
-    background: #22c55e; color: #052e16; border: none; border-radius: 7px;
-    padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
-  }
-  .rv-btn.danger { background: #7f1d1d; color: #fecaca; }
-  .rv-btn.sec { background: #27272a; color: #fff; }
-  .rv-bar {
-    display: none; background: #111114; border: 1px solid #22c55e55;
-    border-radius: 10px; padding: 8px 10px; align-items: center; justify-content: space-between; gap: 8px;
-  }
-  .rv-bar.active { display: flex; }
-  #rvIncoming {
-    display: none; background: #141417; border: 1px solid #22c55e;
-    border-radius: 12px; padding: 10px 12px; width: 280px;
-    box-shadow: 0 10px 28px rgba(0,0,0,.6);
-  }
-  #rvIncoming.open { display: block; }
-  .rv-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
+  .ra-submit:disabled { opacity: 0.6; cursor: wait; }
+  .ra-err { font-size: 12px; color: #f87171; min-height: 16px; margin-top: 8px; text-align: center; }
+  .ra-hint { font-size: 11px; color: #71717a; margin-top: 6px; line-height: 1.4; }
 </style>
 
-<div id="rdarVoiceDock">
-  <div id="rvIncoming">
-    <div style="font-size:13px;font-weight:700;margin-bottom:8px;">📞 Llamada entrante de <span id="rvCallerName">Alguien</span></div>
-    <div style="display:flex;gap:8px;">
-      <button class="rv-btn" id="rvAcceptBtn" style="flex:1">Aceptar</button>
-      <button class="rv-btn danger" id="rvRejectBtn" style="flex:1">Rechazar</button>
+<div id="rdarAuthOverlay">
+  <div class="ra-card">
+    <div class="ra-title">RDAR</div>
+    <div class="ra-sub">Inicia sesión o crea tu cuenta</div>
+
+    <div class="ra-tabs">
+      <button type="button" class="ra-tab active" id="raTabLogin">Entrar</button>
+      <button type="button" class="ra-tab" id="raTabReg">Crear cuenta</button>
     </div>
+
+    <form id="raForm">
+      <div class="ra-field">
+        <label id="raUserLabel">Usuario o correo</label>
+        <input id="raUser" type="text" required placeholder="tu_usuario" autocomplete="username" />
+      </div>
+      <div class="ra-field" id="raEmailWrap" style="display:none;">
+        <label>Correo electrónico</label>
+        <input id="raEmail" type="email" placeholder="tu@correo.com" autocomplete="email" />
+      </div>
+      <div class="ra-field">
+        <label>Contraseña</label>
+        <input id="raPass" type="password" required placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <button type="submit" class="ra-submit" id="raSubmit">Entrar</button>
+      <div class="ra-err" id="raErr"></div>
+      <div class="ra-hint" id="raHint" style="display:none;">
+        Usuario: 3–16 caracteres (a-z, 0-9, _). Contraseña: mínimo 8 caracteres con letra y número.
+      </div>
+    </form>
   </div>
-
-  <div id="rdarVoicePanel">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-size:13px;">RDAR · Voz & DM</strong>
-      <button class="rv-btn sec" id="rvCloseBtn" style="padding:3px 8px;">✕</button>
-    </div>
-
-    <div class="rv-tabs">
-      <button class="rv-tab active" data-tab="rooms">Salas de Voz</button>
-      <button class="rv-tab" data-tab="dms">Directos (DM)</button>
-    </div>
-
-    <div id="rvTabRooms" class="rv-list">
-      <div class="rv-item"><span>🔊 General</span><button class="rv-btn" data-room="general">Unirse</button></div>
-      <div class="rv-item"><span>🔊 Gaming</span><button class="rv-btn" data-room="gaming">Unirse</button></div>
-      <div id="rvRoomMembers" style="font-size:11px;color:#a1a1aa;padding-top:4px;"></div>
-    </div>
-
-    <div id="rvTabDms" class="rv-list" style="display:none;">
-      <div id="rvUsersList" style="display:flex;flex-direction:column;gap:6px;">
-        <div style="font-size:12px;color:#71717a;">Buscando usuarios conectados…</div>
-      </div>
-    </div>
-
-    <div id="rvActiveBar" class="rv-bar">
-      <div style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-        <span class="rv-dot"></span> <span id="rvStatusText">En llamada</span>
-      </div>
-      <div style="display:flex;gap:6px;">
-        <button class="rv-btn sec" id="rvMuteBtn">Mute</button>
-        <button class="rv-btn danger" id="rvHangupBtn">Salir</button>
-      </div>
-    </div>
-  </div>
-
-  <button id="rdarVoiceToggle"><span class="rv-dot"></span> Voz & DM</button>
 </div>
-
-<div id="rvAudios" style="display:none;"></div>
 
 <script>
 (() => {
-  const iceConfig = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
-  const peers = {};       // peerCid -> RTCPeerConnection
-  const onlineUsers = {}; // cid -> { name, room, lastSeen }
-  let localStream = null;
-  let muted = false;
-  let currentRoom = null; // null | "serverId:roomName" | "dm:peerCid"
-  let pendingOffer = null;
+  const overlay = document.getElementById('rdarAuthOverlay');
+  const form = document.getElementById('raForm');
+  const tabLogin = document.getElementById('raTabLogin');
+  const tabReg = document.getElementById('raTabReg');
+  const emailWrap = document.getElementById('raEmailWrap');
+  const userLabel = document.getElementById('raUserLabel');
+  const userInput = document.getElementById('raUser');
+  const emailInput = document.getElementById('raEmail');
+  const passInput = document.getElementById('raPass');
+  const submitBtn = document.getElementById('raSubmit');
+  const errBox = document.getElementById('raErr');
+  const hintBox = document.getElementById('raHint');
 
-  const $ = (id) => document.getElementById(id);
-  const myName = () => (typeof profile !== 'undefined' && profile.name) ? profile.name : 'Usuario';
-  const myCid  = () => (typeof clientId !== 'undefined') ? clientId : 'anon';
-  const srvId  = () => (typeof activeServerId !== 'undefined') ? activeServerId : 'default';
+  let mode = 'login';
 
-  function sendSig(kind, payload = {}) {
-    if (typeof ws === 'undefined' || ws.readyState !== 1) return;
-    const envelope = { __r10: true, kind, clientId: myCid(), server: srvId(), channel: 'rtc', ...payload };
-    ws.send(JSON.stringify({ type: 'chat', user: myName(), text: JSON.stringify(envelope) }));
+  function getApiBase() {
+    if (location.protocol === 'http:' || location.protocol === 'https:') return '';
+    return 'https://rdar.onrender.com';
   }
 
-  async function ensureMic() {
-    if (!localStream) {
-      localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+  function applySession(data) {
+    localStorage.setItem('rdar_token', data.token);
+    localStorage.setItem('rdar_user', data.username);
+    localStorage.setItem('r10_onboarded', '1');
+    if (typeof profile !== 'undefined') {
+      profile.name = data.username;
+      if (typeof saveProfile === 'function') saveProfile();
+      if (typeof renderAll === 'function') renderAll();
     }
-    return localStream;
+    overlay.classList.add('hidden');
   }
 
-  function createPeer(peerCid) {
-    if (peers[peerCid]) return peers[peerCid];
-    const pc = new RTCPeerConnection(iceConfig);
-    peers[peerCid] = pc;
-    if (localStream) localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
-    pc.onicecandidate = (e) => {
-      if (e.candidate) sendSig('rtc_ice', { to: peerCid, candidate: e.candidate });
-    };
-    pc.ontrack = (e) => {
-      let audio = document.getElementById('rv-audio-' + peerCid);
-      if (!audio) {
-        audio = document.createElement('audio');
-        audio.id = 'rv-audio-' + peerCid;
-        audio.autoplay = true;
-        $('rvAudios').appendChild(audio);
-      }
-      audio.srcObject = e.streams[0];
-    };
-    return pc;
+  if (localStorage.getItem('rdar_token') && localStorage.getItem('rdar_user')) {
+    overlay.classList.add('hidden');
   }
 
-  function leaveCall() {
-    if (currentRoom) sendSig('rtc_leave', { room: currentRoom });
-    Object.keys(peers).forEach(cid => {
-      try { peers[cid].close(); } catch {}
-      delete peers[cid];
-      const a = document.getElementById('rv-audio-' + cid);
-      if (a) a.remove();
-    });
-    if (localStream) {
-      localStream.getTracks().forEach(t => t.stop());
-      localStream = null;
-    }
-    currentRoom = null;
-    muted = false;
-    $('rvMuteBtn').textContent = 'Mute';
-    $('rvActiveBar').classList.remove('active');
+  function setMode(m) {
+    mode = m;
+    errBox.textContent = '';
+    tabLogin.classList.toggle('active', m === 'login');
+    tabReg.classList.toggle('active', m === 'register');
+    emailWrap.style.display = m === 'register' ? 'flex' : 'none';
+    hintBox.style.display = m === 'register' ? 'block' : 'none';
+    userLabel.textContent = m === 'login' ? 'Usuario o correo' : 'Nombre de usuario';
+    submitBtn.textContent = m === 'login' ? 'Entrar' : 'Crear cuenta';
+    emailInput.required = m === 'register';
   }
 
-  async function joinRoom(roomKey, label) {
-    leaveCall();
-    await ensureMic();
-    currentRoom = roomKey;
-    $('rvStatusText').textContent = label;
-    $('rvActiveBar').classList.add('active');
-    sendSig('rtc_join', { room: roomKey });
-  }
+  tabLogin.onclick = () => setMode('login');
+  tabReg.onclick = () => setMode('register');
 
-  async function callUserDM(targetCid, targetName) {
-    leaveCall();
-    await ensureMic();
-    currentRoom = 'dm:' + targetCid;
-    $('rvStatusText').textContent = 'DM · ' + targetName;
-    $('rvActiveBar').classList.add('active');
-    const pc = createPeer(targetCid);
-    const offer = await pc.createOffer();
-    await pc.setLocalDescription(offer);
-    sendSig('rtc_offer', { to: targetCid, room: currentRoom, sdp: offer, fromName: myName() });
-  }
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    errBox.textContent = '';
+    submitBtn.disabled = true;
+    try {
+      const url = getApiBase() + (mode === 'login' ? '/api/login' : '/api/register');
+      const body = mode === 'login'
+        ? { identifier: userInput.value.trim(), password: passInput.value }
+        : { username: userInput.value.trim(), email: emailInput.value.trim(), password: passInput.value };
 
-  function renderUI() {
-    const now = Date.now();
-    Object.keys(onlineUsers).forEach(cid => {
-      if (now - onlineUsers[cid].lastSeen > 12000) delete onlineUsers[cid];
-    });
-    const list = $('rvUsersList');
-    const cids = Object.keys(onlineUsers).filter(c => c !== myCid());
-    if (!cids.length) {
-      list.innerHTML = '<div style="font-size:12px;color:#71717a;">Nadie más en línea aún.</div>';
-    } else {
-      list.innerHTML = cids.map(cid => {
-        const u = onlineUsers[cid];
-        const esc = u.name.replace(/</g,'&lt;');
-        return `<div class="rv-item"><span><span class="rv-dot"></span> ${esc}</span><button class="rv-btn" data-dm="${cid}" data-name="${esc}">Llamar</button></div>`;
-      }).join('');
-      list.querySelectorAll('[data-dm]').forEach(btn => {
-        btn.onclick = () => callUserDM(btn.dataset.dm, btn.dataset.name);
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        errBox.textContent = data.error || 'No se pudo completar la operación.';
+      } else {
+        applySession(data);
+      }
+    } catch {
+      errBox.textContent = 'No se pudo conectar con el servidor.';
+    } finally {
+      submitBtn.disabled = false;
     }
-    const inRooms = Object.values(onlineUsers).filter(u => u.room && !u.room.startsWith('dm:'));
-    $('rvRoomMembers').textContent = inRooms.length
-      ? 'En voz: ' + inRooms.map(u => `${u.name} (${u.room.split(':').pop()})`).join(', ')
-      : '';
-  }
-
-  // Enganche seguro al ws.onmessage existente
-  const origOnMessage = (typeof ws !== 'undefined') ? ws.onmessage : null;
-  if (typeof ws !== 'undefined') {
-    ws.onmessage = async (e) => {
-      let handled = false;
-      try {
-        const d = JSON.parse(e.data);
-        if (d.type === 'chat') {
-          const p = JSON.parse(d.text);
-          if (p && p.__r10 && (p.kind === 'presence' || p.kind.startsWith('rtc_'))) {
-            handled = true;
-            const from = p.clientId;
-            if (from && from !== myCid()) {
-              if (p.kind === 'presence') {
-                onlineUsers[from] = { name: d.user || 'Usuario', room: p.room || null, lastSeen: Date.now() };
-                renderUI();
-              }
-              if (p.kind === 'rtc_join' && currentRoom && p.room === currentRoom && !currentRoom.startsWith('dm:')) {
-                const pc = createPeer(from);
-                const offer = await pc.createOffer();
-                await pc.setLocalDescription(offer);
-                sendSig('rtc_offer', { to: from, room: currentRoom, sdp: offer, fromName: myName() });
-              }
-              if (p.kind === 'rtc_offer' && p.to === myCid()) {
-                if (p.room && p.room.startsWith('dm:')) {
-                  pendingOffer = { from, sdp: p.sdp, fromName: p.fromName || d.user || 'Alguien' };
-                  $('rvCallerName').textContent = pendingOffer.fromName;
-                  $('rvIncoming').classList.add('open');
-                } else if (currentRoom && p.room === currentRoom) {
-                  const pc = createPeer(from);
-                  await pc.setRemoteDescription(new RTCSessionDescription(p.sdp));
-                  const ans = await pc.createAnswer();
-                  await pc.setLocalDescription(ans);
-                  sendSig('rtc_answer', { to: from, sdp: ans });
-                }
-              }
-              if (p.kind === 'rtc_answer' && p.to === myCid() && peers[from]) {
-                await peers[from].setRemoteDescription(new RTCSessionDescription(p.sdp));
-              }
-              if (p.kind === 'rtc_ice' && p.to === myCid() && peers[from]) {
-                try { await peers[from].addIceCandidate(new RTCIceCandidate(p.candidate)); } catch {}
-              }
-              if (p.kind === 'rtc_leave' && peers[from]) {
-                try { peers[from].close(); } catch {}
-                delete peers[from];
-                const a = document.getElementById('rv-audio-' + from);
-                if (a) a.remove();
-              }
-            }
-          }
-        }
-      } catch {}
-      if (!handled && origOnMessage) origOnMessage(e);
-    };
-  }
-
-  // Presencia cada 4 segundos
-  setInterval(() => { sendSig('presence', { room: currentRoom }); renderUI(); }, 4000);
-
-  // UI Events
-  $('rdarVoiceToggle').onclick = () => $('rdarVoicePanel').classList.toggle('open');
-  $('rvCloseBtn').onclick = () => $('rdarVoicePanel').classList.remove('open');
-  $('rvHangupBtn').onclick = leaveCall;
-  $('rvMuteBtn').onclick = () => {
-    if (!localStream) return;
-    muted = !muted;
-    localStream.getAudioTracks().forEach(t => t.enabled = !muted);
-    $('rvMuteBtn').textContent = muted ? 'Unmute' : 'Mute';
-  };
-  document.querySelectorAll('.rv-tab').forEach(tab => {
-    tab.onclick = () => {
-      document.querySelectorAll('.rv-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      $('rvTabRooms').style.display = tab.dataset.tab === 'rooms' ? 'flex' : 'none';
-      $('rvTabDms').style.display = tab.dataset.tab === 'dms' ? 'flex' : 'none';
-    };
-  });
-  document.querySelectorAll('[data-room]').forEach(btn => {
-    btn.onclick = () => joinRoom(`${srvId()}:${btn.dataset.room}`, `🔊 ${btn.dataset.room}`);
-  });
-  $('rvAcceptBtn').onclick = async () => {
-    if (!pendingOffer) return;
-    const { from, sdp, fromName } = pendingOffer;
-    pendingOffer = null;
-    $('rvIncoming').classList.remove('open');
-    leaveCall();
-    await ensureMic();
-    currentRoom = 'dm:' + from;
-    $('rvStatusText').textContent = 'DM · ' + fromName;
-    $('rvActiveBar').classList.add('active');
-    const pc = createPeer(from);
-    await pc.setRemoteDescription(new RTCSessionDescription(sdp));
-    const ans = await pc.createAnswer();
-    await pc.setLocalDescription(ans);
-    sendSig('rtc_answer', { to: from, sdp: ans });
-  };
-  $('rvRejectBtn').onclick = () => {
-    pendingOffer = null;
-    $('rvIncoming').classList.remove('open');
   };
 })();
 </script>
-<!-- ===== END RDAR VOICE & DM MODULE ===== -->
+<!-- ===== END RDAR AUTH OVERLAY ===== -->
 </body>
 </html>
