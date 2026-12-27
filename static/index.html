@@ -1143,7 +1143,79 @@
 }
 /* === WEBRTC V7 CSS END === */
   </style>
-  <link rel="stylesheet" href="/static/polish.css">
+  <style>
+/* === TYPING INDICATOR === */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  transition: opacity 0.2s ease;
+}
+.typing-indicator.hidden { display: none; }
+.typing-dots { display: inline-flex; align-items: center; gap: 3px; }
+.typing-dots span {
+  width: 5px;
+  height: 5px;
+  background-color: #702A3A;
+  border-radius: 50%;
+  animation: typingBounce 1.3s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* === TOAST NOTIFICATIONS === */
+#rdar-toast-container {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+  pointer-events: none;
+}
+.rdar-toast {
+  pointer-events: auto;
+  min-width: 240px;
+  max-width: 320px;
+  background: #0A0A0B;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #702A3A;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #f3f3f3;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  animation: toastIn 0.25s ease forwards;
+}
+.rdar-toast.out { animation: toastOut 0.25s ease forwards; }
+.rdar-toast-title { font-size: 13px; font-weight: 600; color: #fff; }
+.rdar-toast-body {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(20px); }
+}
+</style>
 </head>
 <body>
   <div id="app-shell" class="pos-left">
@@ -2557,6 +2629,62 @@
 })();
 /* === WEBRTC V7 ENGINE END === */
   </script>
-  <script src="/static/polish.js"></script>
+  <script>
+(() => {
+  // 1) Contenedor de Toasts
+  let toastBox = document.getElementById('rdar-toast-container');
+  if (!toastBox) {
+    toastBox = document.createElement('div');
+    toastBox.id = 'rdar-toast-container';
+    document.body.appendChild(toastBox);
+  }
+
+  // Función global para lanzar notificaciones con estilo
+  window.rdarToast = function(title, body, onClick) {
+    const el = document.createElement('div');
+    el.className = 'rdar-toast';
+    el.innerHTML = '<div class="rdar-toast-title"></div><div class="rdar-toast-body"></div>';
+    el.querySelector('.rdar-toast-title').textContent = title || 'RDAR';
+    el.querySelector('.rdar-toast-body').textContent = body || '';
+    if (typeof onClick === 'function') el.addEventListener('click', () => { onClick(); dismiss(); });
+    toastBox.appendChild(el);
+
+    const dismiss = () => {
+      if (el.classList.contains('out')) return;
+      el.classList.add('out');
+      setTimeout(() => el.remove(), 260);
+    };
+    setTimeout(dismiss, 4200);
+  };
+
+  // 2) Indicador de "escribiendo..."
+  let typingEl = document.getElementById('typing-indicator');
+  if (!typingEl) {
+    typingEl = document.createElement('div');
+    typingEl.id = 'typing-indicator';
+    typingEl.className = 'typing-indicator hidden';
+    typingEl.innerHTML = '<span class="typing-text">Alguien está escribiendo</span><span class="typing-dots"><span></span><span></span><span></span></span>';
+    const input = document.querySelector('textarea, input[type="text"]');
+    if (input && input.parentElement) {
+      input.parentElement.insertBefore(typingEl, input);
+    } else {
+      document.body.appendChild(typingEl);
+    }
+  }
+
+  let hideTimer = null;
+  window.rdarSetTyping = function(userName, isTyping = true) {
+    const textEl = typingEl.querySelector('.typing-text');
+    if (isTyping) {
+      textEl.textContent = userName ? userName + ' está escribiendo' : 'Alguien está escribiendo';
+      typingEl.classList.remove('hidden');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => typingEl.classList.add('hidden'), 3200);
+    } else {
+      typingEl.classList.add('hidden');
+    }
+  };
+})();
+</script>
 </body>
 </html>
