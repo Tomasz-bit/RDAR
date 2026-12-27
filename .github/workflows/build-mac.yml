@@ -15,5 +15,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          args: --target aarch64-apple-darwin
+          args: --target aarch64-apple-darwin --config '{\"bundle\":{\"createUpdaterArtifacts\":false}}'
           releaseDraft: true
